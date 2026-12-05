@@ -2,11 +2,11 @@
 
 ## External resources in Mini Code
 
-Mini Code uses no external code, libraries, fonts or images. All code, styles and icons are in `index.html`. The fonts are the system fonts of the computer.
+Mini Code uses no external code, libraries, fonts or images. All code, styles and icons are in `skill/mini-code/assets/index.html`. The fonts are the system fonts of the computer.
 
 ## Names in the sample project
 
-The sample project in `index.html` is text only. It refers to these resources by name. Mini Code does not include them:
+The sample project in `skill/mini-code/assets/index.html` is text only. It refers to these resources by name. Mini Code does not include them:
 
 | Resource | Use in the sample text | License |
 |----------|------------------------|---------|

@@ -2,7 +2,7 @@
 
 > This content was generated with AI support (Claude, Anthropic) and subsequently checked and, where necessary, revised by a human. Examine it before use.
 
-This file tells you how each version changes the data in the project database of a Mini Code artifact. The jelk package manager will show this file before an update that changes the data model. `jelk.json` refers to it as `dataNotes`.
+This file tells you how each version changes the data in the project database of a Mini Code artifact. The skill `mini-code` shows this file before an update that changes the data model.
 
 ## Data model version
 
@@ -14,7 +14,7 @@ The record `meta/schema` holds the data model version: `{version, app, at}`.
 
 If the record is missing, the data model is version 1.
 
-The page knows one data model version (the constant `DATA_SCHEMA` in `index.html`). When the page opens:
+The page knows one data model version (the constant `DATA_SCHEMA` in `assets/index.html`). When the page opens:
 
 - Until the page has read `meta/schema`, it does not write to the database. For a person who can write, the status bar shows "Connecting…". After 10 seconds without a result, the page shows a message and keeps trying.
 - If `meta/schema` is missing and the person can write, the page writes `{version: 1, …}` one time.
@@ -30,6 +30,7 @@ The page knows one data model version (the constant `DATA_SCHEMA` in `index.html
 | 0.4.2 and older | 1 (no record) | `files/`, `meta/dirs`, `comments/` |
 | 0.5.0, 0.6.0 | 1 (no record) | Adds `history/`, `changesets/`, `meta/paths`, `data/users/<uid>/seen` and new optional fields. No old record changes. |
 | 0.7.0 | 1 | Adds the record `meta/schema`. No other record changes. |
+| 0.8.0 | 1 | No change. |
 
 ### 0.7.0
 
@@ -43,6 +44,6 @@ The page knows one data model version (the constant `DATA_SCHEMA` in `index.html
 2. The migration runs in the page when the page opens. It does not run in a Claude chat.
 3. The page asks the person to confirm that the new version works. Before that confirmation, the old data stays complete, so a downgrade stays possible.
 4. The page sets `version` in `meta/schema` to the new number only after the person confirms. This is the only change to an existing `meta/schema` record.
-5. Increase `DATA_SCHEMA` in `index.html` and add a row to the table in this file.
-6. Update `docs/claude-integration.md`, because Claude reads it before it writes data.
+5. Increase `DATA_SCHEMA` in `assets/index.html` and add a row to the table in this file.
+6. Update `references/integration.md`, because Claude reads it before it writes data.
 7. A page with a newer data model reads `meta/schema` each time it opens and on each change. If it finds a lower `version` after the confirmation, it writes its own `version` again. Reason: the page database has no "create only" write. An older page that writes the missing record at the same time as a newer page can overwrite it. The rewrite repairs this, and the older page then becomes read-only.

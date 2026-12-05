@@ -8,8 +8,81 @@ A small code editor in one HTML file. It looks and works like a simple version o
 
 You can use Mini Code in two modes:
 
-- **Browser-only mode.** Open `index.html` in a browser, or publish it with GitHub Pages. The files stay in the storage of your browser.
-- **Claude artifact mode.** Publish `index.html` as an artifact on claude.ai with a project database. Then Claude can read and write the same files, and you can add comments to code for Claude. Refer to [Installation](#installation).
+- **Claude artifact mode.** The skill `mini-code` publishes the page as an artifact on claude.ai with a project database. Then Claude can read and write the same files, and you can add comments to code for Claude. Refer to [Install or update](#install-or-update).
+- **Browser-only mode.** Open `skill/mini-code/assets/index.html` in a browser. The files stay in the storage of your browser. Refer to [Browser-only mode](#browser-only-mode).
+
+## Install or update
+
+Send this prompt to Claude in a chat on claude.ai. The chat must have a shell that can reach GitHub. Use the same prompt for an update of the skill.
+
+```text
+Install or update the Claude skill mini-code from https://github.com/canotir/mini-code-editor.
+1. Find the newest release tag vX.Y.Z (no suffix) with git ls-remote. Clone this tag into a new, empty folder. Do not use a branch.
+2. Make the file mini-code.skill: a ZIP file of the folder skill/mini-code, with the folder mini-code/ at the top level.
+3. Send me the file. Tell me the version and the files in it.
+```
+
+Then do these steps:
+
+1. Save the skill from the file card. If the card cannot save skills, download the file and upload it in **Customize > Skills**.
+2. Type `/mini-code new` to publish a new Mini Code page, or `/mini-code update` to update your pages. Your files and comments stay.
+
+Read `CHANGELOG.md` before an update. A prompt cannot save a skill for you. You always save it yourself.
+
+> [!NOTE]
+> Up to version 0.7.0, the jelk package manager installed this package. jelk no longer installs or updates packages. Your pages and their data stay. Install the skill with the prompt above, then type `/mini-code update`. The old skill tells you to use `/jelk update mini-code`: do not use this command anymore.
+
+### Browser-only mode
+
+Mini Code has no dependencies and no build step.
+
+1. Download `skill/mini-code/assets/index.html`.
+2. Open it in a current browser (Chrome, Edge, Firefox or Safari).
+
+If the database is not available, the page starts in browser-only mode. The status bar then shows "Browser storage only". In this mode the files stay only in your browser, and Claude cannot read them.
+
+## Skill commands
+
+The skill folder is `skill/mini-code/`. It contains the skill (`SKILL.md`), the page (`assets/index.html`), the rules for Claude (`references/`) and the page script (`scripts/page_check.py`).
+
+| Command | Function |
+|---|---|
+| `/mini-code new` | Publish a new Mini Code page with its database |
+| `/mini-code open` | Show the open comments and the newest changeset of one project, and continue the work |
+| `/mini-code list` | List your Mini Code pages and their versions, compared with the skill. Changes nothing |
+| `/mini-code update` | Update your Mini Code pages to the version of the skill. Asks before each page. Your files and comments stay |
+| `/mini-code` | Ask which of the commands above you want |
+
+The skill publishes only its own page, without changes. Before an update, it compares the page file on claude.ai with its own file. If you changed the page file (for example, you renamed the artifact), the update tells you that these changes will be lost. `references/integration.md` tells Claude how to read and change a project.
+
+## Use
+
+The shortcuts work with all keyboard layouts on Windows, Linux and macOS. Mini Code does not use Alt or Option shortcuts, because these keys type characters on many layouts (for example AltGr or Option+N).
+
+To see all commands, press `Ctrl+Shift+P` (macOS: `⌘⇧P`) or `F1`. The command palette also shows the shortcuts.
+
+| Action | Windows and Linux | macOS |
+|--------|-------------------|-------|
+| Show all commands | `Ctrl+Shift+P` or `F1` | `⌘⇧P` or `F1` |
+| Go to file | `Ctrl+P` | `⌘P` |
+| Go to line | `Ctrl+G` | `⌃G` |
+| Save · save all | `Ctrl+S` · `Ctrl+Shift+S` | `⌘S` · `⌘⇧S` |
+| Find in this file | `Ctrl+F` | `⌘F` |
+| Search in files · replace in files | `Ctrl+Shift+F` · `Ctrl+Shift+H` | `⌘⇧F` · `⌘⇧H` |
+| Toggle line comment | `Ctrl+/` or `Ctrl+#` | `⌘/` or `⌘#` |
+| Toggle sidebar | `Ctrl+B` | `⌘B` |
+| New file | `Ctrl+K` then `N` | `⌘K` then `N` |
+| Close tab | `Ctrl+K` then `W` | `⌘K` then `W` |
+| Previous tab · next tab | `Ctrl+K` then `←` · `→` | `⌘K` then `←` · `→` |
+| Comment on the selection (artifact mode) | `Ctrl+K` then `C` | `⌘K` then `C` |
+| Toggle comments panel (artifact mode) | `Ctrl+K` then `M` | `⌘K` then `M` |
+| Rename · delete (in the explorer) | `F2` · `Del` | `F2` · `⌘⌫` |
+
+Notes:
+
+- On German keyboards, use `Ctrl+#` to toggle a line comment, as in VS Code.
+- Shortcuts use the letter that is printed on the key. Thus they also work with AZERTY and QWERTZ layouts.
+- Some browsers keep a shortcut for themselves (for example `Ctrl+W`, `⌘W`, `Ctrl+N`). For this reason, Mini Code uses `Ctrl+K` chords. All commands are also in the command palette.
 
 ## Features
 
@@ -27,8 +100,8 @@ You can use Mini Code in two modes:
   - Path rules in the Explorer menu: read-only for Claude, focus files for Claude, and pinned files at the top.
   - Comment kinds (note, question, bug, to-do, idea), priorities, "Waiting for you" and "Waiting for Claude", a kind filter, and sorting.
 - Claude artifact mode only, from version 0.7.0:
-  - Data model version in the project database. A page that is older than the data opens read-only, so it cannot damage data of a newer version. Refer to [docs/data-notes.md](docs/data-notes.md).
-  - Package for the jelk package manager (`jelk.json`). jelk installs and updates the page and the skill.
+  - Data model version in the project database. A page that is older than the data opens read-only, so it cannot damage data of a newer version. Refer to [skill/mini-code/references/data-notes.md](skill/mini-code/references/data-notes.md).
+- From version 0.8.0: the skill contains the page. It publishes and updates the page without a download.
 
 ## Supported languages
 
@@ -73,139 +146,13 @@ All screenshots show sample content. They were made automatically with a headles
 | ![Explorer with a pinned file, change markers, a lock icon and the menu with the path rules](docs/images/explorer-rules.png) | |
 | Dots mark changed files. The Explorer menu sets the path rules. | |
 
-## Installation
-
-> [!TIP]
-> **Use jelk.** jelk installs the page and the skill together. It checks the release before it installs anything, and it keeps your files and comments when you update.
-
-### With jelk (recommended)
-
-[jelk](https://github.com/canotir/jelk) is a package manager for Claude. It runs as a skill in the chat. Type this in a chat on claude.ai:
-
-```
-/jelk install mini-code
-```
-
-jelk does these steps for you:
-
-1. It finds the newest release in the jelk registry and shows you its license, capabilities and review date.
-2. It examines the release: the tag must point to the reviewed commit, and each file must have the reviewed SHA-256 hash.
-3. It asks for your approval of each part: the page (artifact) and the skill `/mini-code`.
-4. It asks for the name of the artifact, publishes the page and declares its database.
-5. It shows the skill as a card. Save the card to install the skill.
-
-To create more Mini Code artifacts later, type `/mini-code new`. Each artifact has its own files and comments.
-
-Other jelk commands for Mini Code:
-
-| Command | Function |
-|---|---|
-| `/jelk update mini-code` | Update your Mini Code artifacts and the skill. Your files and comments stay. |
-| `/jelk list` | Show the installed packages, their versions and the available updates |
-| `/jelk open <artifact>` | Load the rules for Claude and continue the work in one artifact |
-
-Use only jelk for updates. An update without jelk removes the jelk version label, and jelk then treats the artifact as "locally modified".
-
-> [!NOTE]
-> If you have the skill `mini-code` 0.6.0, it has no `Jelk-package` line. jelk warns about it during `/jelk install mini-code`. Select "Replace". Alternative: type `/mini-code update-skill` one time before you install with jelk.
-
-### Manual installation
-
-Use a release tag (`vX.Y.Z`), not a branch. The releases are on the [tags page](https://github.com/canotir/mini-code-editor/tags).
-
-**Way 1: install the skill, then let it publish the page.**
-
-1. Send this message to Claude in a chat on claude.ai. Replace `vX.Y.Z` with the newest release.
-
-   ```text
-   Clone the tag vX.Y.Z of https://github.com/canotir/mini-code-editor.
-   Read skills/mini-code/SKILL.md completely and propose it to me as the new skill "mini-code".
-   ```
-
-2. Examine the skill text on the card. Then save the card.
-3. Type `/mini-code new`. The skill asks for a name, publishes the page and declares its database.
-
-If your chat cannot show a skill card, download `skills/mini-code/SKILL.md` from the release and upload it in the skill settings of Claude.
-
-**Way 2: publish the page without the skill.**
-
-1. Send this message to Claude in a chat on claude.ai. Replace `vX.Y.Z` with the newest release.
-
-   ```text
-   Clone the tag vX.Y.Z of https://github.com/canotir/mini-code-editor.
-   Publish index.html without changes as a new artifact with the name "Mini Code".
-   Declare these capabilities for it:
-   {"db": {"rules": [{"path": "", "read": "view", "write": "owner"}]}, "user": {}}
-   Then read docs/claude-integration.md. Use it when I ask you to change the files.
-   ```
-
-2. Open the artifact. Select **Load the sample project**, **New file** or **Import folder**.
-
-**Manual update:** the skill does not update. Ask Claude to publish `index.html` of the new tag to your existing artifact. The database, your files and your comments stay. Read `CHANGELOG.md` and `docs/data-notes.md` of the new release first. [docs/quick-start-prompt.md](docs/quick-start-prompt.md) has ready-made prompts for setup and update.
-
-If the database is not available, the page starts in browser-only mode. The status bar then shows "Browser storage only". In this mode the files stay only in your browser, and Claude cannot read them.
-
-### Browser-only mode
-
-Mini Code has no dependencies and no build step.
-
-1. Download `index.html`.
-2. Open it in a current browser (Chrome, Edge, Firefox or Safari).
-
-To use GitHub Pages:
-
-1. In the repository settings, open **Pages**.
-2. Select the branch `main` and the folder `/ (root)`.
-3. Open the URL that GitHub shows.
-
-## Skill for Claude
-
-`skills/mini-code/SKILL.md` is the skill `/mini-code`. jelk installs and updates it together with the page. For details and limits, refer to [docs/skill.md](docs/skill.md).
-
-| Command | Function |
-|---|---|
-| `/mini-code new` | Publish a new Mini Code artifact from the release of the installed skill, with its database |
-| `/mini-code open` | Show the open comments and the newest changeset of one project and continue the work |
-| `/mini-code list` | List your Mini Code artifacts, their versions and the comparison with the skill (older, same or newer). Changes nothing |
-| `/mini-code` | Ask which of the commands above you want |
-
-The commands `/mini-code update` and `/mini-code update-skill` of version 0.6.0 no longer update. They tell you to use `/jelk update mini-code`. The skill uses only release tags (`vX.Y.Z`). `docs/claude-integration.md` tells Claude how to read and change a project.
-
-## Use
-
-The shortcuts work with all keyboard layouts on Windows, Linux and macOS. Mini Code does not use Alt or Option shortcuts, because these keys type characters on many layouts (for example AltGr or Option+N).
-
-To see all commands, press `Ctrl+Shift+P` (macOS: `⌘⇧P`) or `F1`. The command palette also shows the shortcuts.
-
-| Action | Windows and Linux | macOS |
-|--------|-------------------|-------|
-| Show all commands | `Ctrl+Shift+P` or `F1` | `⌘⇧P` or `F1` |
-| Go to file | `Ctrl+P` | `⌘P` |
-| Go to line | `Ctrl+G` | `⌃G` |
-| Save · save all | `Ctrl+S` · `Ctrl+Shift+S` | `⌘S` · `⌘⇧S` |
-| Find in this file | `Ctrl+F` | `⌘F` |
-| Search in files · replace in files | `Ctrl+Shift+F` · `Ctrl+Shift+H` | `⌘⇧F` · `⌘⇧H` |
-| Toggle line comment | `Ctrl+/` or `Ctrl+#` | `⌘/` or `⌘#` |
-| Toggle sidebar | `Ctrl+B` | `⌘B` |
-| New file | `Ctrl+K` then `N` | `⌘K` then `N` |
-| Close tab | `Ctrl+K` then `W` | `⌘K` then `W` |
-| Previous tab · next tab | `Ctrl+K` then `←` · `→` | `⌘K` then `←` · `→` |
-| Comment on the selection (artifact mode) | `Ctrl+K` then `C` | `⌘K` then `C` |
-| Toggle comments panel (artifact mode) | `Ctrl+K` then `M` | `⌘K` then `M` |
-| Rename · delete (in the explorer) | `F2` · `Del` | `F2` · `⌘⌫` |
-
-Notes:
-
-- On German keyboards, use `Ctrl+#` to toggle a line comment, as in VS Code.
-- Shortcuts use the letter that is printed on the key. Thus they also work with AZERTY and QWERTZ layouts.
-- Some browsers keep a shortcut for themselves (for example `Ctrl+W`, `⌘W`, `Ctrl+N`). For this reason, Mini Code uses `Ctrl+K` chords. All commands are also in the command palette.
-
 ## Limits
 
 - Browser-only mode keeps the files in the local storage of one browser. The limit is approximately 5 MB. Other devices cannot see the files. Make backups.
 - Mini Code has no terminal and no Git integration.
 - The page cannot start downloads in the claude.ai artifact frame. Use the **Copy** button.
-- If a newer version of Mini Code changed the data of a project, an older page can only read that project. Update the page with `/jelk update mini-code`.
+- If a newer version of Mini Code changed the data of a project, an older page can only read that project. Update the page with `/mini-code update`.
+- The publish tool makes Claude read the full page file (about 175 KB). A publish or an update uses a large part of the chat context.
 
 ## Tests
 

@@ -2,6 +2,24 @@
 
 All dates are in ISO 8601 (UTC).
 
+## 0.8.0-dev – unreleased
+
+### Changed
+- New layout (jelk package layout 2): the skill folder `skill/mini-code/` contains the skill, the page (`assets/index.html`), the rules for Claude (`references/integration.md`, `references/data-notes.md`) and the page script (`scripts/page_check.py`). Moved from `index.html`, `docs/claude-integration.md`, `docs/data-notes.md` and `skills/mini-code/SKILL.md`.
+- The skill publishes the page from its own folder. It does not clone the repository.
+- README: the new section "Install or update" has a one-prompt installer. The section "Skill commands" has the command table.
+- Skill description: at most 200 characters (limit of claude.ai).
+
+### Added
+- `/mini-code update`: updates the selected pages to the version of the skill. It compares the page file on claude.ai with its own file and asks before each page. The data stays.
+- `scripts/page_check.py`: prints the version and the SHA-256 of the page, compares them with a published page, and makes the copy for the publish tool.
+
+### Removed
+- `jelk.json`, `docs/skill.md`, `docs/quick-start-prompt.md`. jelk no longer installs or updates packages.
+- The skill line `Skill version`. The line `Jelk-package` is the only version of the skill.
+- The publish label `jelk:mini-code@X.Y.Z`. The label is now `mini-code@X.Y.Z`.
+- GitHub Pages instructions: the page is no longer at the repository root.
+
 ## 0.7.0 – 2026-11-28
 
 ### Added

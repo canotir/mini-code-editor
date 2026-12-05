@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mini Code Editor</title>
-<meta name="mini-code-version" content="0.7.0">
-<meta name="jelk-package" content="mini-code@0.7.0">
+<meta name="mini-code-version" content="0.8.0-dev">
+<meta name="jelk-package" content="mini-code@0.8.0-dev">
 <!--
   Mini Code Editor: a single-file code editor that runs in the browser. The version is in the meta tag "mini-code-version".
   The meta tag "jelk-package" identifies the jelk package and its version. Keep both tags in the first 15 lines.
@@ -831,7 +831,7 @@ let rules = { readonly:[], focus:[], pinned:[] }, newDirs = new Set();
 const histId = (p, rev) => docId(p) + '@' + rev;
 const own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k);
 const nowIso = () => new Date().toISOString();
-// Data model version in meta/schema (docs/data-notes.md). Version 1 = the data model of all Mini Code versions up to 0.7.0.
+// Data model version in meta/schema (references/data-notes.md). Version 1 = the data model of all Mini Code versions up to 0.7.0.
 // Increase it only with a migration that adds records or fields and keeps the old ones (no deletes).
 const DATA_SCHEMA = 1;
 // block: null = writes allowed, 'newer' = the data has a newer data model, 'unknown' = the version cannot be read.
