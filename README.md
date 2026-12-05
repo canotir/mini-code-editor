@@ -106,7 +106,7 @@ Notes:
   - Comment kinds (note, question, bug, to-do, idea), priorities, "Waiting for you" and "Waiting for Claude", a kind filter, and sorting.
 - Claude artifact mode only, from version 0.7.0:
   - Data model version in the project database. A page that is older than the data opens read-only, so it cannot damage data of a newer version. Refer to [skill/mini-code/references/data-notes.md](skill/mini-code/references/data-notes.md).
-- From version 0.8.0: the skill contains the page. It publishes and updates the page without a download.
+- From version 1.0.0: the skill contains the page. It publishes and updates the page without a download.
 
 ## Supported languages
 

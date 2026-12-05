@@ -2,7 +2,9 @@
 
 All dates are in ISO 8601 (UTC).
 
-## 0.8.0-dev – unreleased
+## 1.0.0 – 2026-12-05
+
+The version goes to 1.0.0 for all four jelk packages at the same time (owner decision 2026-12-05). The new package layout is the first stable layout.
 
 ### Changed
 - New layout (jelk package layout 2): the skill folder `skill/mini-code/` contains the skill, the page (`assets/index.html`), the rules for Claude (`references/integration.md`, `references/data-notes.md`) and the page script (`scripts/page_check.py`). Moved from `index.html`, `docs/claude-integration.md`, `docs/data-notes.md` and `skills/mini-code/SKILL.md`.

@@ -30,7 +30,7 @@ The page knows one data model version (the constant `DATA_SCHEMA` in `assets/ind
 | 0.4.2 and older | 1 (no record) | `files/`, `meta/dirs`, `comments/` |
 | 0.5.0, 0.6.0 | 1 (no record) | Adds `history/`, `changesets/`, `meta/paths`, `data/users/<uid>/seen` and new optional fields. No old record changes. |
 | 0.7.0 | 1 | Adds the record `meta/schema`. No other record changes. |
-| 0.8.0 | 1 | No change. |
+| 1.0.0 | 1 | No change. |
 
 ### 0.7.0
 

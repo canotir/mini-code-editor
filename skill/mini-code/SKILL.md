@@ -5,7 +5,7 @@ description: "Create, open, list and update Mini Code pages (a single-file code 
 
 # mini-code
 
-Jelk-package: mini-code@0.8.0-dev
+Jelk-package: mini-code@1.0.0
 
 This skill creates, opens, lists and updates Mini Code pages. Mini Code is a code editor in one HTML file. Each Mini Code page is an artifact with its own project database: its own files and comments.
 The page is in this skill folder (`assets/index.html`). The skill publishes it and updates it. It needs no download.
