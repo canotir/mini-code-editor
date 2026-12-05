@@ -11,7 +11,7 @@ All dates are in ISO 8601 (UTC).
 - Skill description: at most 200 characters (limit of claude.ai).
 
 ### Added
-- `/mini-code update`: updates the selected pages to the version of the skill. It compares the page file on claude.ai with its own file and asks before each page. The data stays.
+- `/mini-code update`: updates the selected older pages to the version of the skill. It asks before each page. After the publish, it compares the page on claude.ai with its own file. The data stays.
 - `scripts/page_check.py`: prints the version and the SHA-256 of the page, compares them with a published page, and makes the copy for the publish tool.
 
 ### Removed

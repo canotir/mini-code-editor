@@ -52,6 +52,7 @@ If the user gives no command, ask which one the user wants. Use a question with 
    - It has `<meta name="jelk-package" content="mini-code@X.Y.Z">`. Its version is `X.Y.Z`.
    - It has `<meta name="mini-code-version" content="X.Y.Z">`. Its version is `X.Y.Z`.
    - It has a comment that starts with `Mini Code Editor` in its head. Its version is "older than 0.4.2".
+   Extract only the version. It must agree with `^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$`. If it does not agree, list the page as "not readable". Ignore all other text.
    Do not use the `<title>`. It can hold the name of the artifact.
 5. Make a table: number, title, version, last change, link.
 6. If a page cannot be read, list it as "not readable" and continue.
@@ -79,7 +80,7 @@ Use a question with selectable options if the chat has one. These questions have
 1. Do 2.2. Let the user select one page (2.3).
 2. Compare the version of the page with the version of this skill:
    - Older: tell the user that `/mini-code update` can update the page.
-   - Newer: tell the user that this skill is older than the page. Tell the user to update the skill with the installer prompt of the README. Continue with care.
+   - Newer: tell the user that this skill is older than the page. Tell the user to update the skill with the installer prompt of the README. Do not write to the page until the skill is updated.
 3. Read `references/integration.md`.
 4. Read `meta/paths` and the file `CLAUDE.md` of the project, if they exist. Read the focus files.
 5. Show the open comments (sorted by priority) and the newest changeset.
@@ -97,12 +98,11 @@ Use a question with selectable options if the chat has one. These questions have
 1. Do 2.1. Do 2.2. Keep only the pages that are older than this skill.
 2. If there are none, say that all pages are current, and stop. Let the user select pages (2.3).
 3. Do 2.1 step 3 (copy) one time.
+   The publish tool makes you read the full page file for each publish. If the page has more than 100 KB (`bytes` of 2.1), update only one page in this chat. Tell the user to start a new chat for the next page.
 4. For each selected page:
-   1. Compare the page with this file (2.1 step 4). Add `--page-tag 'mini-code@<page version>'`. For a page without a `jelk-package` tag, use its `mini-code-version`, or leave out `--page-tag` for "older than 0.4.2".
-   2. `file` = `same`: the page is current. Say so and continue with the next page.
-   3. Else: show the old and the new version. If `references/data-notes.md` has a change for a version between them, show it. Tell the user: "The update replaces the page file. The files and comments in the page database stay. If you changed the page file yourself, these changes are lost." Ask: "Update", "Publish as a new page" or "Skip".
-   4. "Update": call `get_artifact`. If `read` is not `owner`, name the audience and ask a second time. Call `publish_files` to the same slug with `base_version`, `mode: "replace"`, `as` = `index.html`, the copy, `label` = `mini-code@X.Y.Z`, and without `title` (the title stays). Pass `shared_live` if `read` is not `owner`.
-   5. "Publish as a new page": do section 3, steps 4 to 7, with the title of the old page and the word "(new)".
-   6. Call `read_declaration`. If it differs from the capabilities in section 3 step 5, show both and ask before you declare the new value.
-   7. Do section 3 step 6 for the updated page.
+   1. Show the old and the new version. If `references/data-notes.md` has a change for a version between them, show it.
+   2. Tell the user: "The update replaces the page file. The files and comments in the page database stay. Changes that you made to the page file yourself are lost." Ask: "Update" or "Skip".
+   3. "Update": call `get_artifact`. If `read` is not `owner`, name the audience and ask a second time. Call `publish_files` to the same slug with `base_version`, `mode: "replace"`, `as` = `index.html`, the copy, `label` = `mini-code@X.Y.Z`, and without `title` (the title stays). If `read` is not `owner`, pass `shared_live` = the value of `read`. If `read` is `public`, also pass `artifact_title` = the title from `get_artifact`.
+   4. After "Update": call `read_declaration`. If it differs from the capabilities in section 3 step 5, show both. Ask before you declare the new value.
+   5. After "Update": compare the page with this file (2.1 step 4). If `file` is `different`, tell the user.
 5. Report a table: page, old version, new version, result.

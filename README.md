@@ -20,13 +20,14 @@ Send this prompt to Claude in a chat on claude.ai. The chat must have a shell th
 ```text
 Install or update the Claude skill mini-code from https://github.com/canotir/mini-code-editor.
 1. Find the newest release tag vX.Y.Z (no suffix) with git ls-remote. Clone this tag into a new, empty folder. Do not use a branch.
-2. Make the file mini-code.skill: a ZIP file of the folder skill/mini-code, with the folder mini-code/ at the top level.
-3. Send me the file. Tell me the version and the files in it.
+2. Check that skill/mini-code/SKILL.md exists and has the line "Jelk-package: mini-code@X.Y.Z" with the version of the tag. If not, tell me and stop.
+3. Make the file mini-code.skill: a ZIP file of the folder skill/mini-code, with the folder mini-code/ at the top level.
+4. Send me the file. Tell me the version and the files in it.
 ```
 
 Then do these steps:
 
-1. Save the skill from the file card. If the card cannot save skills, download the file and upload it in **Customize > Skills**.
+1. Save the skill from the file card. If the card cannot save skills, download the file and upload it in **Customize > Skills**. If the upload refuses the extension `.skill`, rename the file to `mini-code.zip`.
 2. Type `/mini-code new` to publish a new Mini Code page, or `/mini-code update` to update your pages. Your files and comments stay.
 
 Read `CHANGELOG.md` before an update. A prompt cannot save a skill for you. You always save it yourself.
@@ -57,7 +58,7 @@ The skill folder is `skill/mini-code/`. It contains the skill (`SKILL.md`), the 
 | `/mini-code update` | Update your Mini Code pages to the version of the skill. Asks before each page. Your files and comments stay |
 | `/mini-code` | Ask which of the commands above you want |
 
-The skill publishes only its own page, without changes. Before an update, it compares the page file on claude.ai with its own file. If you changed the page file (for example, you renamed the artifact), the update tells you that these changes will be lost. `references/integration.md` tells Claude how to read and change a project.
+The skill publishes only its own page, without changes. It updates only pages that are older than the skill, and it asks before each page. The update replaces the page file: changes that you made to the page file yourself are lost. After each publish, the skill compares the page on claude.ai with its own file. `references/integration.md` tells Claude how to read and change a project.
 
 ## Use
 
