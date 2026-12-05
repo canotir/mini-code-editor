@@ -1,5 +1,7 @@
 # Mini Code
 
+> This content was generated with AI support (Claude, Anthropic) and subsequently checked and, where necessary, revised by a human. Examine it before use.
+
 A small code editor in one HTML file. It looks and works like a simple version of Visual Studio Code (VS Code): an explorer on the left, an editor with tabs in the middle, and search across all files.
 
 ![Mini Code with the comments panel: comments with kinds and priorities, a question from Claude that waits for an answer, and a comment that Claude resolved](docs/images/comments.png)
@@ -31,6 +33,8 @@ Read `CHANGELOG.md` before an update. A prompt cannot save a skill for you. You 
 
 > [!NOTE]
 > Up to version 0.7.0, the jelk package manager installed this package. jelk no longer installs or updates packages. Your pages and their data stay. Install the skill with the prompt above, then type `/mini-code update`. The old skill tells you to use `/jelk update mini-code`: do not use this command anymore.
+
+The skill [jelk](https://github.com/canotir/jelk) shows all your jelk packages and their versions on one page.
 
 ### Browser-only mode
 
